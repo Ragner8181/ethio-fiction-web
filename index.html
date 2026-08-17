@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethio Fiction — Ethiopian stories, in your pocket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  /* =========================================================
+     EDIT THIS ONE LINE to point every Download button at the
+     real APK / GitHub Release URL.
+  ========================================================= */
+
+  :root{
+    --coffee:      #1E120B;
+    --coffee-soft: #3A2417;
+    --parchment:   #F3E8D2;
+    --parchment-2: #EADFC5;
+    --gold:        #D9A441;
+    --gold-deep:   #B4842E;
+    --forest:      #1F4A3D;
+    --brick:       #A13D2C;
+    --ink:         #241509;
+    --ink-soft:    #5B4A3A;
+    --paper-line:  rgba(36,21,9,0.12);
+
+    --display: 'Fraunces', serif;
+    --body:    'Work Sans', sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family: var(--body);
+    background: var(--parchment);
+    color: var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  button{ font-family:inherit; cursor:pointer; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  :focus-visible{
+    outline: 3px solid var(--brick);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  .eyebrow{
+    font-family:var(--body);
+    font-weight:700;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--brick);
+  }
+
+  /* ---------- Texture: subtle woven-cloth pattern used as a quiet backdrop ---------- */
+  .weave{
+    background-image:
+      repeating-linear-gradient(45deg, rgba(36,21,9,0.035) 0 2px, transparent 2px 14px),
+      repeating-linear-gradient(-45deg, rgba(36,21,9,0.035) 0 2px, transparent 2px 14px);
+  }
+
+  /* ================= NAV ================= */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(243,232,210,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .nav-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:14px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.28rem;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .logo .mark{ flex-shrink:0; }
+  .logo .mark rect{ fill:var(--brick); }
+  .logo .mark path{ fill:var(--gold); }
+
+  .nav-links{
+    display:flex;
+    gap:32px;
+    font-size:0.92rem;
+    font-weight:500;
+    color:var(--ink-soft);
+  }
+  .nav-links a{ position:relative; padding:4px 0; transition:color .2s ease; }
+  .nav-links a:hover{ color:var(--brick); }
+  .nav-links a::after{
+    content:'';
+    position:absolute; left:0; right:0; bottom:-2px;
+    height:2px; background:var(--brick);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover::after{ transform:scaleX(1); }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-family:var(--body);
+    font-weight:700;
+    font-size:1.02rem;
+    padding:17px 30px;
+    border-radius:4px;
+    border:1.5px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn-gold{
+    background:var(--gold);
+    color:var(--coffee);
+    box-shadow:0 3px 0 var(--gold-deep);
+  }
+  .btn-gold:hover{ transform:translateY(-2px); box-shadow:0 6px 16px rgba(180,132,46,0.5); }
+  .btn-gold:active{ transform:translateY(0); box-shadow:0 3px 0 var(--gold-deep); }
+
+  .btn-ghost{
+    background:transparent;
+    color:var(--parchment);
+    border-color:rgba(243,232,210,0.4);
+  }
+  .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+
+  .btn-outline-dark{
+    background:transparent;
+    color:var(--ink);
+    border-color:var(--ink);
+  }
+  .btn-outline-dark:hover{ background:var(--ink); color:var(--parchment); }
+
+  .btn-sm{ padding:12px 20px; font-size:0.92rem; }
+  .btn-xl{ padding:22px 42px; font-size:1.2rem; }
+
+  .nav-cta{ display:flex; align-items:center; gap:14px; }
+  .nav-links-wrap{ display:flex; align-items:center; gap:32px; }
+
+  /* ---------- Floating download button (always on screen) ---------- */
+  .float-download{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:200;
+    box-shadow:0 8px 22px rgba(30,18,11,0.4), 0 3px 0 var(--gold-deep);
+    animation:pulseDl 2.6s ease-in-out infinite;
+  }
+  .float-download:hover{ animation-play-state:paused; }
+  @keyframes pulseDl{
+    0%, 100%{ box-shadow:0 8px 22px rgba(30,18,11,0.4), 0 3px 0 var(--gold-deep); }
+    50%{ box-shadow:0 8px 26px rgba(217,164,65,0.65), 0 3px 0 var(--gold-deep); }
+  }
+  @media (max-width:640px){
+    .float-download{ right:16px; bottom:16px; padding:15px 22px; font-size:0.95rem; }
+  }
+
+  .mid-download{
+    display:flex;
+    justify-content:center;
+    margin-top:48px;
+  }
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    background:var(--coffee);
+    color:var(--parchment);
+    overflow:hidden;
+    padding-bottom:0;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 700px 500px at 85% 15%, rgba(217,164,65,0.16), transparent 60%),
+      radial-gradient(ellipse 600px 600px at 5% 90%, rgba(31,74,61,0.35), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items:center;
+    gap:40px;
+    padding:76px 28px 0;
+  }
+  @media (max-width:940px){
+    .hero-inner{ grid-template-columns:1fr; padding-top:52px; text-align:left; }
+  }
+
+  .hero-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.72rem;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:22px;
+  }
+  .hero-eyebrow .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--gold);
+    display:inline-block;
+  }
+
+  .hero h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.6rem, 5.4vw, 4.3rem);
+    line-height:1.04;
+    letter-spacing:-0.015em;
+    max-width:11ch;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold);
+  }
+
+  .hero p.lede{
+    margin-top:24px;
+    font-size:1.14rem;
+    line-height:1.6;
+    color:rgba(243,232,210,0.78);
+    max-width:46ch;
+  }
+
+  .hero-actions{
+    margin-top:34px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .hero-meta{
+    margin-top:30px;
+    display:flex;
+    gap:26px;
+    flex-wrap:wrap;
+    font-size:0.86rem;
+    color:rgba(243,232,210,0.6);
+  }
+  .hero-meta span{ display:flex; align-items:center; gap:7px; }
+  .hero-meta svg{ flex-shrink:0; }
+
+  /* ---- Signature element: the tilted "shelf" of book spines ---- */
+  .shelf-scene{
+    position:relative;
+    height:420px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .shelf-books{
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    gap:6px;
+    transform:rotate(-4deg);
+    transform-origin:bottom left;
+    z-index:2;
+  }
+  .spine{
+    border-radius:3px 3px 2px 2px;
+    box-shadow:0 14px 26px rgba(0,0,0,0.35);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    padding-bottom:14px;
+    flex-shrink:0;
+  }
+  .spine .glyph{ opacity:0.85; }
+  .spine.s1{ width:46px; height:300px; background:linear-gradient(180deg,#B4482F,#8E3421); }
+  .spine.s2{ width:38px; height:340px; background:linear-gradient(180deg,#2E6350,#1F4A3D); }
+  .spine.s3{ width:52px; height:270px; background:linear-gradient(180deg,#E0AE52,#C08F35); }
+  .spine.s4{ width:34px; height:318px; background:linear-gradient(180deg,#5B4A3A,#3A2417); }
+  .spine.s5{ width:44px; height:288px; background:linear-gradient(180deg,#8E3421,#6A2517); }
+  .spine.s6{ width:40px; height:250px; background:linear-gradient(180deg,#1F4A3D,#153429); }
+
+  .shelf-board{
+    position:absolute;
+    left:-24px; right:-24px; bottom:0;
+    height:16px;
+    background:linear-gradient(180deg,#4A2E1B,#2A1A0F);
+    border-radius:2px;
+    transform:rotate(-4deg);
+    transform-origin:bottom left;
+    box-shadow:0 20px 34px rgba(0,0,0,0.45);
+  }
+  .shelf-glow{
+    position:absolute;
+    width:340px; height:340px;
+    right:10%; top:10%;
+    background:radial-gradient(circle, rgba(217,164,65,0.22), transparent 70%);
+    filter:blur(4px);
+    z-index:1;
+  }
+
+  .hero-bottom-fade{
+    height:64px;
+  }
+
+  /* ================= MARQUEE STRIP ================= */
+  .strip{
+    background:var(--gold);
+    color:var(--coffee);
+    padding:11px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    border-top:1px solid rgba(30,18,11,0.15);
+    border-bottom:1px solid rgba(30,18,11,0.15);
+  }
+  .strip-track{
+    display:inline-flex;
+    gap:40px;
+    animation:scrollstrip 26s linear infinite;
+    font-family:var(--display);
+    font-weight:500;
+    font-style:italic;
+    font-size:1rem;
+  }
+  .strip-track span{ display:flex; align-items:center; gap:40px; }
+  .strip-track .sep{ opacity:0.5; font-style:normal; }
+  @keyframes scrollstrip{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ================= SECTION GENERIC ================= */
+  section{ padding:96px 0; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(1.9rem, 3.4vw, 2.6rem);
+    letter-spacing:-0.01em;
+    margin-top:14px;
+    color:var(--ink);
+  }
+  .section-head h2 em{ font-style:italic; color:var(--brick); font-weight:500; }
+  .section-head p{
+    margin-top:16px;
+    font-size:1.03rem;
+    color:var(--ink-soft);
+    max-width:52ch;
+  }
+
+  /* ---------- Features ---------- */
+  .features-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--paper-line);
+    border:1px solid var(--paper-line);
+  }
+  @media (max-width:940px){ .features-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .features-grid{ grid-template-columns:1fr; } }
+
+  .feature{
+    background:var(--parchment);
+    padding:34px 28px;
+    transition:background .2s ease;
+  }
+  .feature:hover{ background:var(--parchment-2); }
+  .feature .ficon{
+    width:44px; height:44px;
+    margin-bottom:20px;
+  }
+  .feature h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.12rem;
+    margin-bottom:9px;
+    color:var(--ink);
+  }
+  .feature p{
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    line-height:1.55;
+  }
+
+  /* ---------- Genre shelf ---------- */
+  .genre-band{
+    background:var(--forest);
+    color:var(--parchment);
+    position:relative;
+  }
+  .genre-band .section-head p{ color:rgba(243,232,210,0.72); }
+  .genre-band .eyebrow{ color:var(--gold); }
+  .genre-band .section-head h2{ color:var(--parchment); }
+
+  .genre-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  @media (max-width:760px){ .genre-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:480px){ .genre-grid{ grid-template-columns:1fr; } }
+
+  .genre-card{
+    border:1px solid rgba(243,232,210,0.18);
+    border-radius:4px;
+    padding:26px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    transition:border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .genre-card:hover{
+    border-color:var(--gold);
+    background:rgba(217,164,65,0.08);
+    transform:translateY(-3px);
+  }
+  .genre-card .gname{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.18rem;
+  }
+  .genre-card .gcount{
+    font-size:0.78rem;
+    color:rgba(243,232,210,0.55);
+    margin-top:4px;
+  }
+  .genre-card .garrow{ opacity:0.6; transition:transform .2s ease; flex-shrink:0; }
+  .genre-card:hover .garrow{ transform:translateX(4px); opacity:1; }
+
+  /* ---------- Steps (a real sequence — numbering is earned here) ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:36px;
+    counter-reset:stepnum;
+  }
+  @media (max-width:820px){ .steps{ grid-template-columns:1fr; gap:44px; } }
+
+  .step{ position:relative; padding-left:0; }
+  .step .num{
+    font-family:var(--display);
+    font-style:italic;
+    font-weight:600;
+    font-size:3.2rem;
+    color:var(--gold);
+    line-height:1;
+    margin-bottom:18px;
+    display:block;
+  }
+  .step h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.2rem;
+    margin-bottom:10px;
+  }
+  .step p{ color:var(--ink-soft); font-size:0.95rem; line-height:1.6; }
+  .step .step-link{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:14px; font-size:0.86rem; font-weight:600; color:var(--brick);
+  }
+
+  .steps-connector{
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink-soft); opacity:0.35;
+  }
+
+  /* ---------- Coffee-ceremony divider (cultural motif, quiet) ---------- */
+  .divider-band{
+    background:var(--coffee);
+    padding:70px 0;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .jebena{ margin:0 auto 26px; }
+  .divider-band p{
+    font-family:var(--display);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.3rem,2.6vw,1.7rem);
+    color:var(--parchment);
+    max-width:26ch;
+    margin:0 auto;
+  }
+  .divider-band .tiny{
+    margin-top:14px;
+    font-family:var(--body);
+    font-style:normal;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+  }
+
+  /* ---------- Final CTA ---------- */
+  .final-cta{
+    background:linear-gradient(180deg, var(--parchment), var(--parchment-2));
+    text-align:center;
+    padding:110px 0 120px;
+  }
+  .final-cta h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.2rem,4.6vw,3.4rem);
+    letter-spacing:-0.01em;
+    max-width:16ch;
+    margin:0 auto 20px;
+  }
+  .final-cta h2 em{ font-style:italic; color:var(--brick); font-weight:500; }
+  .final-cta p{
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    max-width:44ch;
+    margin:0 auto 36px;
+  }
+  .final-cta .hero-actions{ justify-content:center; margin-top:0; }
+  .final-cta .hero-meta{ justify-content:center; color:var(--ink-soft); margin-top:26px; }
+
+  /* ================= FOOTER ================= */
+  footer{
+    background:var(--coffee);
+    color:rgba(243,232,210,0.65);
+    padding:60px 0 30px;
+  }
+  .footer-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:40px;
+    flex-wrap:wrap;
+    padding-bottom:40px;
+    border-bottom:1px solid rgba(243,232,210,0.12);
+  }
+  .footer-brand .logo{ color:var(--parchment); margin-bottom:14px; }
+  .footer-brand p{ font-size:0.88rem; max-width:34ch; line-height:1.6; }
+  .footer-cols{ display:flex; gap:64px; flex-wrap:wrap; }
+  .footer-col h4{
+    font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold); font-weight:700; margin-bottom:16px;
+  }
+  .footer-col ul{ display:flex; flex-direction:column; gap:11px; font-size:0.9rem; }
+  .footer-col a:hover{ color:var(--gold); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:26px; font-size:0.8rem; flex-wrap:wrap; gap:12px;
+    color:rgba(243,232,210,0.45);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<div class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <svg class="mark" width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <rect x="1" y="1" width="28" height="28" rx="5"/>
+        <path d="M9 8h9.5c2.5 0 4.2 1.5 4.2 3.7 0 1.6-.9 2.7-2.1 3.2 1.6.5 2.7 1.8 2.7 3.7 0 2.6-2 4.4-5 4.4H9V8zm4 5.6h4.6c1 0 1.7-.6 1.7-1.6s-.7-1.6-1.7-1.6H13v3.2zm0 6h4.9c1.1 0 1.9-.7 1.9-1.8 0-1-.8-1.7-1.9-1.7H13v3.5z"/>
+      </svg>
+      Ethio Fiction
+    </a>
+    <div class="nav-links-wrap">
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#shelves">Library</a></li>
+        <li><a href="#how">How it works</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-gold js-download" href="#" data-analytics="nav-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg>
+          Download Now
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<div id="top" class="hero">
+  <div class="hero-inner wrap">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span>Available now · Android</div>
+      <h1>Ethiopia's stories, <em>in your pocket.</em></h1>
+      <p class="lede">Ethio Fiction is a home for Amharic and English fiction — novels, folktales, poetry and new writing from Ethiopian authors, ready to read offline, anywhere your day takes you.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold btn-xl js-download" href="#" data-analytics="hero-download">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg>
+          Download for Android
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 18h6" stroke-linecap="round"/></svg> Works offline</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.4 5.7 21l2.3-7.2-6-4.6h7.6z"/></svg> Amharic &amp; English titles</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5-4 8-7.7 8-12A8 8 0 004 10c0 4.3 3 8 8 12z"/></svg> No account needed</span>
+      </div>
+    </div>
+
+    <div class="shelf-scene" aria-hidden="true">
+      <div class="shelf-glow"></div>
+      <div style="position:relative;">
+        <div class="shelf-books">
+          <div class="spine s1"><svg class="glyph" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3E8D2" stroke-width="1.6"><path d="M4 4l16 16M20 4L4 20"/></svg></div>
+          <div class="spine s2"><svg class="glyph" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3E8D2" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></div>
+          <div class="spine s3"><svg class="glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E120B" stroke-width="1.6"><path d="M12 3l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.4 5.7 21l2.3-7.2-6-4.6h7.6z"/></svg></div>
+          <div class="spine s4"><svg class="glyph" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F3E8D2" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></div>
+          <div class="spine s5"><svg class="glyph" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3E8D2" stroke-width="1.6"><path d="M4 12a8 8 0 1116 0 8 8 0 01-16 0z"/><path d="M12 4v8l5 3"/></svg></div>
+          <div class="spine s6"><svg class="glyph" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F3E8D2" stroke-width="1.6"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+        </div>
+        <div class="shelf-board"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom-fade"></div>
+</div>
+
+<!-- ================= MARQUEE ================= -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Novels <span class="sep">·</span> Folktales <span class="sep">·</span> Poetry <span class="sep">·</span> Short stories <span class="sep">·</span> New Ethiopian authors <span class="sep">·</span></span>
+    <span>Novels <span class="sep">·</span> Folktales <span class="sep">·</span> Poetry <span class="sep">·</span> Short stories <span class="sep">·</span> New Ethiopian authors <span class="sep">·</span></span>
+  </div>
+</div>
+
+<!-- ================= FEATURES ================= -->
+<section id="features" class="wrap">
+  <div class="section-head">
+    <span class="eyebrow">Why Ethio Fiction</span>
+    <h2>A shelf that <em>never closes.</em></h2>
+    <p>Built for readers with patchy data and long commutes — everything about the app is designed around actually finishing the book.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature">
+      <svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="var(--brick)" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      <h3>Read fully offline</h3>
+      <p>Download a book once on Wi-Fi, then read it anywhere — no signal needed, no data burned mid-chapter.</p>
+    </div>
+    <div class="feature">
+      <svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="1.6"><path d="M4 5c4-2 8-2 8 0v14c0-2-4-2-8 0V5z"/><path d="M20 5c-4-2-8-2-8 0v14c0-2 4-2 8 0V5z"/></svg>
+      <h3>Amharic &amp; English</h3>
+      <p>Switch between original Amharic writing and English titles — the library speaks both, side by side.</p>
+    </div>
+    <div class="feature">
+      <svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" stroke-width="1.6"><path d="M6 3v18l6-4 6 4V3a1 1 0 00-1-1H7a1 1 0 00-1 1z"/></svg>
+      <h3>Pick up where you left off</h3>
+      <p>Every book remembers your page, so a five-minute wait for a taxi is enough time to keep the story moving.</p>
+    </div>
+    <div class="feature">
+      <svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="#5B4A3A" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      <h3>New chapters, weekly</h3>
+      <p>Serialized fiction and new author releases land on a schedule, so there's always a next chapter waiting.</p>
+    </div>
+  </div>
+  <div class="mid-download">
+    <a class="btn btn-gold btn-xl js-download" href="#" data-analytics="features-download">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg>
+      Download Ethio Fiction
+    </a>
+  </div>
+</section>
+
+<!-- ================= GENRE SHELVES ================= -->
+<section id="shelves" class="genre-band weave">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Browse the library</span>
+      <h2>Every shelf, <em>one tap away.</em></h2>
+      <p>From village folktales passed down for generations to new voices writing about Addis today.</p>
+    </div>
+    <div class="genre-grid">
+      <a class="genre-card" href="#"><div><div class="gname">Fiction &amp; Novels</div><div class="gcount">Full-length stories</div></div><svg class="garrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="genre-card" href="#"><div><div class="gname">Folktales</div><div class="gcount">Passed down, retold</div></div><svg class="garrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="genre-card" href="#"><div><div class="gname">Poetry</div><div class="gcount">Verse &amp; qene</div></div><svg class="garrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="genre-card" href="#"><div><div class="gname">History &amp; Memoir</div><div class="gcount">Told first-hand</div></div><svg class="garrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="genre-card" href="#"><div><div class="gname">Romance</div><div class="gcount">Reader favorites</div></div><svg class="garrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="genre-card" href="#"><div><div class="gname">Young Readers</div><div class="gcount">For a younger shelf</div></div><svg class="garrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="mid-download">
+      <a class="btn btn-gold btn-xl js-download" href="#" data-analytics="genre-download">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg>
+        Download Ethio Fiction
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how" class="wrap">
+  <div class="section-head">
+    <span class="eyebrow">Getting started</span>
+    <h2>On your shelf in <em>three steps.</em></h2>
+    <p>Ethio Fiction installs directly to your phone — no app store account required.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="num">01</span>
+      <h3>Download the app</h3>
+      <p>Tap Download to grab the latest Ethio Fiction APK straight to your phone.</p>
+      <a class="step-link js-download" href="#">Get the APK →</a>
+    </div>
+    <div class="step">
+      <span class="num">02</span>
+      <h3>Allow the install</h3>
+      <p>Since it's outside the Play Store, your phone will ask you to confirm the install once — that's expected.</p>
+    </div>
+    <div class="step">
+      <span class="num">03</span>
+      <h3>Open &amp; start reading</h3>
+      <p>Pick a shelf, download your first book over Wi-Fi, and it's yours to read anywhere from then on.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COFFEE DIVIDER ================= -->
+<div class="divider-band">
+  <svg class="jebena" width="64" height="72" viewBox="0 0 64 72" fill="none" aria-hidden="true">
+    <path d="M22 8c0-3 4-6 10-6s10 3 10 6" stroke="#D9A441" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M18 14h28l-3 10a3 3 0 01-1 2c6 4 9 12 9 20 0 12-9 20-19 20s-19-8-19-20c0-8 3-16 9-20a3 3 0 01-1-2l-3-10z" stroke="#D9A441" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M44 30c6 2 10 6 10 6" stroke="#D9A441" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="32" cy="46" r="4" fill="#D9A441"/>
+  </svg>
+  <p>"Read the way a story is meant to be told — unhurried, one cup at a time."</p>
+  <div class="tiny">The Ethio Fiction team</div>
+</div>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Your next <em>story</em> is one tap away.</h2>
+    <p>Built to work wherever you are — even without signal.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold btn-xl js-download" href="#" data-analytics="final-download">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg>
+        Download Ethio Fiction
+      </a>
+    </div>
+    <div class="hero-meta">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg> Android · APK</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5-4 8-7.7 8-12A8 8 0 004 10c0 4.3 3 8 8 12z"/></svg> Offline-first reading</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo">
+          <svg class="mark" width="26" height="26" viewBox="0 0 30 30" fill="none">
+            <rect x="1" y="1" width="28" height="28" rx="5" fill="#A13D2C"/>
+            <path d="M9 8h9.5c2.5 0 4.2 1.5 4.2 3.7 0 1.6-.9 2.7-2.1 3.2 1.6.5 2.7 1.8 2.7 3.7 0 2.6-2 4.4-5 4.4H9V8zm4 5.6h4.6c1 0 1.7-.6 1.7-1.6s-.7-1.6-1.7-1.6H13v3.2zm0 6h4.9c1.1 0 1.9-.7 1.9-1.8 0-1-.8-1.7-1.9-1.7H13v3.5z" fill="#D9A441"/>
+          </svg>
+          Ethio Fiction
+        </a>
+        <p>A home for Ethiopian fiction — Amharic and English, offline-first, built for readers.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#shelves">Library</a></li>
+            <li><a href="#how">How it works</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get the app</h4>
+          <ul>
+            <li><a class="js-download" href="#">Download for Android</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Ethio Fiction.</span>
+      <span>Built for readers, offline-first.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= FLOATING DOWNLOAD (always visible) ================= -->
+<a class="btn btn-gold float-download js-download" href="#" data-analytics="floating-download">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg>
+  Download
+</a>
+
+<script>
+  // ---- Real release link ----
+  var DOWNLOAD_URL = "https://github.com/Ragner8181/ethio-fiction/releases/download/v1.0.0/ethiofiction.apk";
+
+  document.querySelectorAll('.js-download').forEach(function(el){ el.setAttribute('href', DOWNLOAD_URL); });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
